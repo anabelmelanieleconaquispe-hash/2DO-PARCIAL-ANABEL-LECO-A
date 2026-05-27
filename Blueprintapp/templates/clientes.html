@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Gestión de Clientes</h2>
+<form method="POST" class="row g-3 mb-4">
+    <div class="col-md-6"><input type="text" name="nombre" class="form-control" placeholder="Nombre Completo" required></div>
+    <div class="col-md-4"><input type="text" name="telefono" class="form-control" placeholder="Teléfono / Celular"></div>
+    <div class="col-md-2"><button type="submit" class="btn btn-purple w-100">Agregar</button></div>
+</form>
+
+<table class="table table-striped align-middle">
+    <thead><tr><th>ID</th><th>Nombre</th><th>Teléfono</th><th>Acciones</th></tr></thead>
+    <tbody>
+        {% for c in clientes %}
+        <tr>
+            <td>{{ c.id }}</td>
+            <td>{{ c.nombre }}</td>
+            <td>{{ c.telefono or 'Sin número' }}</td>
+            <td>
+                <button type="button" class="btn btn-sm btn-outline-pink" data-bs-toggle="modal" data-bs-target="#editModal{{ c.id }}">Editar</button>
+                <a href="./eliminar/{{ c.id }}" class="btn btn-sm btn-outline-danger" onclick="return confirm('¿Segura de eliminar este cliente?')">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+
+{% for c in clientes %}
+<div class="modal fade" id="editModal{{ c.id }}" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <form action="./editar/{{ c.id }}" method="POST" class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Editar Cliente</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3"><label class="form-label">Nombre</label><input type="text" name="nombre" class="form-control" value="{{ c.nombre }}" required></div>
+                <div class="mb-3"><label class="form-label">Teléfono</label><input type="text" name="telefono" class="form-control" value="{{ c.telefono }}"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="submit" class="btn btn-purple">Guardar Cambios</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endfor %}
+{% endblock %}

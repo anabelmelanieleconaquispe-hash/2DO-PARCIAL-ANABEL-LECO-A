@@ -1,0 +1,11 @@
+# Ignorar el entorno virtual (Para que no tarde horas en subir)
+venv/
+ENV/
+env/
+
+# Ignorar archivos temporales de Python
+__pycache__/
+*.pyc
+
+# Ignorar la carpeta de configuración de VS Code
+.vscode/

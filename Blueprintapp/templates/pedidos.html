@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Gestión de Pedidos</h2>
+<form method="POST" class="row g-3 mb-4">
+    <div class="col-md-4">
+        <select name="cliente_id" class="form-control" required>
+            <option value="">-- Seleccionar Cliente --</option>
+            {% for c in clientes %}<option value="{{ c.id }}">{{ c.nombre }}</option>{% endfor %}
+        </select>
+    </div>
+    <div class="col-md-4">
+        <select name="producto_id" class="form-control" required>
+            <option value="">-- Seleccionar Producto --</option>
+            {% for p in productos %}<option value="{{ p.id }}">{{ p.nombre }} (Bs. {{ p.precio }})</option>{% endfor %}
+        </select>
+    </div>
+    <div class="col-md-2"><input type="number" step="1" min="1" name="monto" class="form-control" placeholder="Monto Total" required></div>
+    <div class="col-md-2"><button type="submit" class="btn btn-pink w-100">Registrar Pedido</button></div>
+</form>
+
+<table class="table table-striped align-middle">
+    <thead><tr><th>ID</th><th>Fecha</th><th>Cliente</th><th>Producto</th><th>Monto</th><th>Acciones</th></tr></thead>
+    <tbody>
+        {% for ped in pedidos %}
+        <tr>
+            <td>{{ ped.id }}</td>
+            <td>{{ ped.fecha.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td>{{ ped.cliente.nombre }}</td>
+            <td>{{ ped.producto.nombre }}</td>
+            <td>Bs. {{ ped.monto }}</td>
+            <td>
+                <button type="button" class="btn btn-sm btn-outline-purple" data-bs-toggle="modal" data-bs-target="#editModal{{ ped.id }}">Editar</button>
+                <a href="./eliminar/{{ ped.id }}" class="btn btn-sm btn-outline-danger" onclick="return confirm('¿Eliminar este pedido?')">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% for ped in pedidos %}
+<div class="modal fade" id="editModal{{ ped.id }}" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <form action="./editar/{{ ped.id }}" method="POST" class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Editar Pedido</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label">Cliente</label>
+                    <select name="cliente_id" class="form-control" required>
+                        {% for c in clientes %}<option value="{{ c.id }}" {% if c.id == ped.cliente_id %}selected{% endif %}>{{ c.nombre }}</option>{% endfor %}
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Producto</label>
+                    <select name="producto_id" class="form-control" required>
+                        {% for p in productos %}<option value="{{ p.id }}" {% if p.id == ped.producto_id %}selected{% endif %}>{{ p.nombre }}</option>{% endfor %}
+                    </select>
+                </div>
+                <div class="mb-3"><label class="form-label">Monto (Bs.)</label><input type="number" step="1" min="1" name="monto" class="form-control" value="{{ ped.monto }}" required></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="submit" class="btn btn-pink">Guardar Cambios</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endfor %}
+{% endblock %}

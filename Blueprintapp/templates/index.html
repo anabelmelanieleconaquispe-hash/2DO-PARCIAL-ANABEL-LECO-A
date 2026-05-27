@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="p-5 mb-4 rounded-3 text-center shadow" style="background: linear-gradient(135deg, #fdf2f8, #f3e8ff); border: 2px solid #f472b6;">
+    <div class="container-fluid py-4">
+        <h1 class="display-4 fw-extrabold" style="color: #701a75; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+            ANABEL MELANIE LECOÑA QUISPE
+        </h1>
+        <p class="fs-4 text-muted mt-2">Examen Segundo Parcial - Sistema de Gestión Modular</p>
+        <hr class="my-4" style="border-color: #d946ef;">
+        <p class="col-md-8 mx-auto lead text-dark fw-medium">
+            Bienvenido al sistema automatizado de inventarios de <strong>TechBol</strong>. Utiliza el menú superior o los accesos rápidos para administrar las distintas entidades de forma ágil.
+        </p>
+        <div class="d-grid gap-3 d-sm-flex justify-content-sm-center mt-4">
+            <a href="/productos/" class="btn btn-pink btn-lg px-4 shadow-sm"> Ir a Productos</a>
+            <a href="/clientes/" class="btn btn-purple btn-lg px-4 shadow-sm"> Ir a Clientes</a>
+            <a href="/pedidos/" class="btn btn-dark btn-lg px-4 shadow-sm"> Ir a Pedidos</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
